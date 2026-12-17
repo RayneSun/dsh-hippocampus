@@ -1,0 +1,36 @@
+{
+  "name": "@cmjt/dsh-hippocampus",
+  "version": "0.1.0",
+  "description": "Progressive Markdown memory for DeepSeek Harness",
+  "license": "MIT",
+  "repository": "github:RayneSun/dsh-hippocampus",
+  "type": "module",
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.3.0-rc.3 <0.4.0-0"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "prompts",
+    "skills",
+    "cordis.patch.yml",
+    "orchestrator.module.yml"
+  ],
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "6.0.3"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "orchestrator": { "module": "./orchestrator.module.yml" }
+  }
+}

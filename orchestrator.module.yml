@@ -1,0 +1,10 @@
+schemaVersion: 1
+name: '@cmjt/dsh-hippocampus'
+description: 可按需查询长期偏好、领域背景和资料入口，并读取相关 Markdown 记忆。
+targets:
+  lead:
+    tools: [hippocampus_catalog, hippocampus_read]
+    skills: [hippocampus-memory]
+  worker:
+    tools: [hippocampus_catalog, hippocampus_read]
+    skills: [hippocampus-memory]
