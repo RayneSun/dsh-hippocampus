@@ -11,17 +11,19 @@
   },
   "exports": {
     ".": "./lib/index.js",
+    "./client": "./client/index.cjs",
     "./package.json": "./package.json"
   },
   "files": [
     "lib",
+    "client",
     "prompts",
     "skills",
     "cordis.patch.yml",
     "orchestrator.module.yml"
   ],
   "scripts": {
-    "check": "tsc --noEmit",
+    "check": "tsc --noEmit && node --check client/index.cjs",
     "build": "tsc",
     "test": "node --test test/*.test.mjs"
   },
@@ -31,6 +33,12 @@
   },
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
-    "orchestrator": { "module": "./orchestrator.module.yml" }
+    "orchestrator": { "module": "./orchestrator.module.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["react", "@deepseek-ai/dsh-client-ui-slots", "@deepseek-ai/dsh-client-ui-tool"],
+      "external": ["@deepseek-ai/dsh-client-ui-primitives"]
+    }
   }
 }

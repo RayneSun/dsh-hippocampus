@@ -52,6 +52,7 @@ Hippocampus 是 DSH 的长期记忆模块。它沿用 Ciri 的 Markdown 组织�
 | `src/index.ts`、`src/standard.ts` | Host 入口、配置和 Standard 生命周期接线。 |
 | `src/frontmatter.ts`、`src/store.ts` | 文件元数据、目录扫描、按 ID 读取、路径限制。 |
 | `src/context.ts`、`src/tools.ts` | 披露预算、提示词组装和 DSH 工具参数。 |
+| `client/index.cjs` | 通过 DSH 工具视图插槽显示「忆往昔」，展开时读取调用回执。 |
 | `prompts/`、`skills/` | 可独立编辑的常驻提示词及按需加载的入口 Skill。 |
 | `test/` | 记忆行为、披露边界和宿主注册验证。 |
 

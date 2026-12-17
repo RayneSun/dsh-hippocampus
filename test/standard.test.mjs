@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawn, execFileSync } from 'node:child_process'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { copyFile, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import test from 'node:test'
@@ -25,9 +25,10 @@ test('registers and executes Hippocampus in an isolated DSH Standard profile', {
     execFileSync(process.execPath, [cli, 'plugin', '--profile', 'web', 'add', archive, '--ignore-scripts'], {
       env, encoding: 'utf8', timeout: 30_000,
     })
-    const fixture = pathToFileURL(resolve('test/fixtures/standard.mjs')).href
+    const fixture = join(directory, 'standard.mjs')
+    await copyFile(new URL('./fixtures/standard.mjs', import.meta.url), fixture)
     const patch = join(directory, 'fixture.yml')
-    await writeFile(patch, `- insert:\n    - id: hippocampus-fixture\n      name: ${JSON.stringify(fixture)}\n`)
+    await writeFile(patch, `- insert:\n    - id: hippocampus-fixture\n      name: ${JSON.stringify(pathToFileURL(fixture).href)}\n`)
     child = spawn(process.execPath, [cli, '--profile', 'web', '--patch', patch, '--host', '127.0.0.1', '--port', '0', '--no-open'], { env })
     exited = new Promise(resolve => child.once('close', resolve))
     child.stdout.on('data', data => { log += data })

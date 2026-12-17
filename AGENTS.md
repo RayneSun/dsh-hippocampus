@@ -11,7 +11,7 @@
 
 1. 同步远端 `main`，审查本次已暂存、未暂存和相关未跟踪文件。核对上一正式版、标签和发布渠道，按变更选定版本并同步文档及发布说明。
 2. 运行 `pnpm check`、`pnpm test` 和 `pnpm build`。检查源代码及入包文件，确认只有公开内容。在隔离的 DSH profile 验证 Standard 作用域、工具调用、Skill 加载和记忆披露。核对目标宿主实际版本。
-3. 正式包构建后只打包一次。用 `npm pack --pack-destination dist` 把归档放到项目根目录的 `dist/`。核对包内的 `lib/`、`prompts/`、`skills/`、`cordis.patch.yml` 和 `orchestrator.module.yml`，记录归档路径和 SHA-256。用该归档安装验收。
+3. 正式包构建后只打包一次。用 `npm pack --pack-destination dist` 把归档放到项目根目录的 `dist/`。核对包内的 `lib/`、`client/`、`prompts/`、`skills/`、`cordis.patch.yml` 和 `orchestrator.module.yml`，记录归档路径和 SHA-256。用该归档安装验收。
 4. 提交发布版本并在该提交创建 `v<version>` 标签，推送 `main` 和该标签。GitHub Release 上传验收用的 `.tgz`。已配置且授权发布的 npm 渠道使用同一归档。发布私有 Verdaccio 时，从发布环境读取 registry 配置。
 5. 回读 GitHub Release、远端标签和已启用的 npm 渠道，核对精确版本和可用的归档摘要。某渠道失败时保留原始归档，只补发缺失渠道。保留仍被运行环境、回滚或已分享链接引用的旧本地包。
 6. 汇报版本、提交、验证范围、发布链接和一句可转发的更新说明。部署按目标环境单独执行。
